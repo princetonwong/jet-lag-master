@@ -189,7 +189,9 @@ let cardData = {
 };
 
 export async function shareCardImage(cardFile: string) {
-	const imageUrl = `${window.location.origin}/img/cards/${cardFile}.png`;
+	// Extract baseUrl from current pathname (e.g., '/jet-lag-master/' from '/jet-lag-master/your_deck')
+	const baseUrl = window.location.pathname.split('/').slice(0, 2).join('/') + '/';
+	const imageUrl = `${window.location.origin}${baseUrl}img/cards/${cardFile}.png`;
 
 	try {
 		const response = await fetch(imageUrl);

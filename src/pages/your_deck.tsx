@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import CardDeckStack from '../components/CardDeckStack';
 import {
 	cardDefinitions,
@@ -63,6 +64,7 @@ const loadGameState = (): Partial<{
 
 export default function YourDeckPage() {
 	const gameState = loadGameState();
+	const baseUrl = useBaseUrl('/');
 
 	const [deck, setDeck] = useState(
 		deserializeDeck(gameState.deck) ?? getDeck()
@@ -140,18 +142,18 @@ export default function YourDeckPage() {
 
 		// Go through every card
 		for (const { file } of cardDefinitions) {
-			images.add(`/img/cards/${file}.png`);
+			images.add(`${baseUrl}img/cards/${file}.png`);
 		}
 
 		// Add the card back too
-		images.add('/img/cards/card_back.png');
+		images.add(`${baseUrl}img/cards/card_back.png`);
 
 		// Preload each image
 		images.forEach((src) => {
 			const img = new Image();
 			img.src = src;
 		});
-	}, []);
+	}, [baseUrl]);
 
 	useEffect(() => {
 		if (currentOverlay === OverlayType.DUPLICATING) return;
@@ -284,7 +286,7 @@ export default function YourDeckPage() {
 					{hand.map((card, i) => (
 						<img
 							key={i}
-							src={`/img/cards/${card.file}.png`}
+							src={`${baseUrl}img/cards/${card.file}.png`}
 							alt={card.id}
 							style={{
 								width: 100 * 1.25,
@@ -305,7 +307,7 @@ export default function YourDeckPage() {
 					{Array.from({ length: handSize - hand.length }).map((_, i) => (
 						<img
 							key={i}
-							src='/img/cards/card_back.png'
+							src={`${baseUrl}img/cards/card_back.png`}
 							alt='Card back'
 							style={{
 								width: 100 * 1.25,

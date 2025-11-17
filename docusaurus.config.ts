@@ -75,7 +75,7 @@ const config: Config = {
 			title: 'Hide and Seek',
 			logo: {
 				alt: 'Jet Lag Logo',
-				src: 'img/jetlag.png',
+				src: 'https://github.com/princetonwong/jet-lag-master/blob/master/static/img/jetlag.png',
 			},
 			items: [
 				{

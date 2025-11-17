@@ -1,5 +1,6 @@
 import { OverlayType } from '@site/src/core/overlay';
 import React from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Overlay from '../../Overlay';
 import CardButton from '../../CardButton';
 import { DeckCard } from '@site/src/core/deck';
@@ -18,6 +19,7 @@ function PastUsedCardsOverlay({
 	pastUsedCards,
 	setPastUsedCards,
 }: PastUsedCardsOverlayProps) {
+	const baseUrl = useBaseUrl('/');
 	return (
 		<Overlay visible={currentOverlay === OverlayType.PAST_USED_CARDS}>
 			<h2
@@ -54,7 +56,7 @@ function PastUsedCardsOverlay({
 							}}
 						>
 							<img
-								src={`/img/cards/${card.file}.png`}
+								src={`${baseUrl}img/cards/${card.file}.png`}
 								alt=''
 								className='card-image'
 							/>

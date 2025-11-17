@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import '../css/custom.css';
 
 const timeBonuses = [
@@ -53,6 +54,7 @@ const allCards = [...timeBonuses, ...powerups, ...curses, ...blankCard];
 export default function CardDeckGallery() {
 	const [selectedCard, setSelectedCard] = useState<string | null>(null);
 	const [closing, setClosing] = useState(false);
+	const baseUrl = useBaseUrl('/');
 
 	const currentIndex = allCards.findIndex((c) => c.file === selectedCard);
 
@@ -87,9 +89,9 @@ export default function CardDeckGallery() {
 	useEffect(() => {
 		allCards.forEach((card) => {
 			const img = new Image();
-			img.src = `/img/cards/${card.file}.png`;
+			img.src = `${baseUrl}img/cards/${card.file}.png`;
 		});
-	}, []);
+	}, [baseUrl]);
 
 	useEffect(() => {
 		window.addEventListener('keydown', handleKeyDown);
@@ -124,7 +126,7 @@ export default function CardDeckGallery() {
 						}}
 					>
 						<img
-							src={`/img/cards/${card.file}.png`}
+							src={`${baseUrl}img/cards/${card.file}.png`}
 							alt=''
 							className='card-image'
 						/>
@@ -153,7 +155,7 @@ export default function CardDeckGallery() {
 						className={`card-modal-content ${closing ? 'fade-out' : ''}`}
 						onClick={(e) => e.stopPropagation()}
 					>
-						<img src={`/img/cards/${selectedCard}.png`} alt='Expanded card' />
+						<img src={`${baseUrl}img/cards/${selectedCard}.png`} alt='Expanded card' />
 						<div className='card-modal-nav'></div>
 					</div>
 				</div>
