@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Layout from '@theme/Layout';
 import InvestigationNav from '../../components/investigationNav';
-import uploadPlaceholder from '/static/img/default-placeholder.png';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const allPrompts: Record<string, string[]> = {
 	'All Games': [
@@ -31,6 +31,8 @@ const allPrompts: Record<string, string[]> = {
 };
 
 export default function Photos() {
+	const baseUrl = useBaseUrl('/');
+	const uploadPlaceholder = `${baseUrl}img/default-placeholder.png`;
 	const [photos, setPhotos] = useState<Record<string, string>>({});
 	const [zoomed, setZoomed] = useState<string | null>(null);
 
